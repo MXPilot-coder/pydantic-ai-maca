@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework_version": "2.8.0+metax3.3.0.2",
+  "cards": [
+    {
+      "key": "loopback-accelerator-attribution",
+      "title": "把真实 GPU 回执绑定到客户端请求",
+      "observation": "固定客户端通过回环服务完成真实 Qwen 推理，验收从 mx-smi 核对本次服务 PID 的显存分配。",
+      "suggestion": "启动独立回环服务，按实际 API 能力配置客户端，核对业务结果、用量或流式事件，并将后端 GPU 进程绑定到本轮试跑。",
+      "limit": "适用于已验收的 Chat Completions 子集。工具调用、并发和生产部署需各自验收。",
+      "families": [
+        "harness",
+        "inference-service"
+      ],
+      "signals": [
+        "loopback",
+        "openai-compatible"
+      ],
+      "scope": "matching_environment"
+    },
+    {
+      "key": "pydantic-ai-opentelemetry-constraint",
+      "title": "老版 Pydantic AI 验证 OpenTelemetry 导入",
+      "observation": "Pydantic AI 1.0.0 在 opentelemetry-api 1.45.2 尝试导入 opentelemetry._events 时失败。固定到 1.37.0 后通过本轮实测。",
+      "suggestion": "用 Python 3.10 建立独立依赖目录，先做 Agent 导入检查，再验证固定模型、类型化响应和用量。",
+      "limit": "针对 Pydantic AI 1.0.0；更新任一依赖应重跑该项目的验收。",
+      "families": [
+        "harness"
+      ],
+      "signals": [
+        "pydantic-ai-slim"
+      ],
+      "scope": "project"
+    },
+    {
+      "key": "verified-regression-baseline",
+      "title": "复用本项目通过的回归基线",
+      "observation": "本次固定源提交在实机上通过 4 项独立验收。",
+      "suggestion": "升级该仓库时保留这些对照项：typed_output、usage、trace、gpu_execution。详见评测回执和测试清单。",
+      "limit": "范围以原评测回执为准。更换源版本、硬件、模型或传输方式时需要重新实测。",
+      "families": [
+        "harness"
+      ],
+      "signals": [],
+      "scope": "project"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "5805e81a541b7e81778fb1b31ea9799781589ee06237b380008cdd93fdc24108",
+  "reused_experience_ids": [
+    "2acedf6f5b83678f5934af6a2a4a9ff29346831047b6f2a72823b124ec18eef6:loopback-accelerator-attribution",
+    "087ca901fb205888e72dbaaabecd886ef893a26b76d9314ccbe338111498c28c:loopback-accelerator-attribution",
+    "d9ac192005f40bc19b75cf672150ebe7579fe95ae4f43225a5d87d63cceac5fc:loopback-accelerator-attribution"
+  ],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "loopback-accelerator-attribution",
+    "pydantic-ai-opentelemetry-constraint",
+    "verified-regression-baseline"
+  ],
+  "origin": "remote_observation_and_acceptance"
+}

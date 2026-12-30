@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/pydantic/pydantic-ai",
+    "commit": "78f3b7a64556d25414739fa6f2379730952ca251",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate_harness.py",
+  "result": "evaluation.json",
+  "command": "python download_model.py ./model\nbash install-harness.sh.txt ./runtime pydantic-ai-slim python\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=\"$PWD/runtime/packages\" python evaluate_harness.py --project pydantic-ai-slim --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned model",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed test inputs",
+      "path": "evaluate_harness.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "typed_output",
+      "en": "Validate the generated integer in the client's typed output.",
+      "zh": "验证客户端将生成结果解析为预期整数。"
+    },
+    {
+      "id": "usage",
+      "en": "Verify observed token usage.",
+      "zh": "核验实测 token 用量。"
+    },
+    {
+      "id": "trace",
+      "en": "Retain the model turn in the harness run.",
+      "zh": "Harness 记录本次模型调用。"
+    },
+    {
+      "id": "gpu_execution",
+      "en": "Verify that mx-smi reports VRAM for the engine's PID.",
+      "zh": "通过 mx-smi 核验本次推理进程的显存用量。"
+    }
+  ]
+}

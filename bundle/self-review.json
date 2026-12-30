@@ -1,0 +1,14 @@
+{
+  "decision": "pass",
+  "patch_sha256": "025afe4cdf29098a95ae548d86bb06aaae0b90a5de034045cef4de54673a0a57",
+  "reviewed_files": {
+    "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+    "serve.py": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+    "evaluate.py": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+    "run_trial.py": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+    "model-manifest.json": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+    "download_model.py": "fc049193aad33991f7753661bc1033c5b5b19a3005a2d1bef275c43378d926ac",
+    "evaluate_harness.py": "f86998597a911c6f3e57a67629b5e4e97d30386f038c497153cb50434663d06a",
+    "install-harness.sh.txt": "761266f265200665f4306096ca3203608fbd8aaf035364cb98be4669aa215a25"
+  }
+}
